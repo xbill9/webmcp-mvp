@@ -8,7 +8,7 @@ cover_image: https://raw.githubusercontent.com/xbill9/webmcp-mvp/main/docs/webmc
 
 WebMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, registered on `document.modelContext`. A to-do page with four of them, about 95 lines of plain JavaScript, is enough to exercise the whole API: imperative tools, a read-only annotation, an error path and a declarative form tool.
 
-Every check here runs without a model or an API key. `tsc` checks each tool's handler against its own schema through `webmcp-types`. A headless Chrome test calls all four tools through puppeteer and passes 4 of 4. Google's `webmcp-evals` smoke runner executes 5 of 5 scripted tool calls. `make demo` opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded.
+Every check here runs without a model or an API key. `tsc` checks each tool's handler against its own schema through `webmcp-types`. A headless Chrome test calls all four tools through puppeteer and passes all 4 tests. Google's `webmcp-evals` smoke runner passes 5/5 scripted tool calls. `make demo` opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded.
 
 This article provides a step by step guide to setting up, validating and testing a minimal WebMCP page in Chrome 158 with the three tools the Chrome WebMCP team released: `webmcp-types`, `webmcp-extension` and the evals in `webmcp-tools`.
 
@@ -332,7 +332,7 @@ Run `make check` on every change: it needs nothing beyond Chrome and Node and co
 The goal of this article was a minimal WebMCP page that can be set up, validated and tested without a model. The key to the solution was testing the tools through Chrome itself: `webmcp-types` for the schemas, puppeteer's `page.webmcp` for the calls and `webmcp-evals smoke` for scripted cases. The results were:
 
 - 🟢 `tsc` with `webmcp-types` caught a handler reading a field its schema does not declare.
-- 🟢 The headless test passed 4 of 4 and the smoke run 5 of 5 steps across 3 cases.
+- 🟢 The headless test passed all 4 tests and the smoke run passed 5/5 steps across 3 cases.
 - 🟢 `make demo` opened Chrome with WebMCP, on-device tool calling and the agent extension ready.
 - ⚠️ Through puppeteer, annotations, outputs and errors come back in Chrome's own shapes.
 - ⚠️ `webmcp-types` 0.2.1 needs a declaration file for the form API.
