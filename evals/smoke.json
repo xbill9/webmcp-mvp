@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Add then list",
+    "messages": [{ "role": "user", "type": "message", "content": "Add milk to my list, then show me what's open." }],
+    "expectedCall": [
+      { "functionName": "add_todo", "arguments": { "title": "milk" } },
+      { "functionName": "list_todos", "arguments": { "status": "open" } }
+    ]
+  },
+  {
+    "name": "Add then complete",
+    "messages": [{ "role": "user", "type": "message", "content": "Add eggs and tick it off." }],
+    "expectedCall": [
+      { "functionName": "add_todo", "arguments": { "title": "eggs" } },
+      { "functionName": "complete_todo", "arguments": { "id": 1 } }
+    ]
+  },
+  {
+    "name": "Use the form",
+    "messages": [{ "role": "user", "type": "message", "content": "Use the form to add bread." }],
+    "expectedCall": [
+      { "functionName": "add_todo_form", "arguments": { "title": "bread" } }
+    ]
+  }
+]

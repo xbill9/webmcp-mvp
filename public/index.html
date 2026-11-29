@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebMCP MVP — To-do</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    #status { padding: .5rem .75rem; border-radius: 6px; }
+    #status.on  { background: #e6f4ea; color: #137333; }
+    #status.off { background: #fce8e6; color: #a50e0e; }
+    form:tool-form-active { outline: 3px solid #1a73e8; }
+    li.done { text-decoration: line-through; color: #777; }
+  </style>
+</head>
+<body>
+  <h1>To-do</h1>
+  <p id="status" class="off">Checking for WebMCP…</p>
+
+  <!-- Declarative tool: the form itself is the tool. -->
+  <form id="add-form" toolname="add_todo_form"
+        tooldescription="Adds a to-do item through the page's form.">
+    <label for="title">Title</label>
+    <input id="title" name="title" required
+           toolparamdescription="Text of the to-do item.">
+    <button>Add</button>
+  </form>
+
+  <ul id="list"></ul>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

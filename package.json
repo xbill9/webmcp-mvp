@@ -1,0 +1,19 @@
+{
+  "name": "webmcp-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal WebMCP demo: one page, three tools, typed, tested headless",
+  "scripts": {
+    "serve": "node test/server.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/",
+    "smoke": "make smoke"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.16.0",
+    "typescript": "^5.9.0",
+    "webmcp-evals": "^0.1.1",
+    "webmcp-types": "^0.2.1"
+  }
+}
