@@ -20,3 +20,7 @@ node check-results.mjs > check-results.txt 2>&1
 node check-extension.mjs > check-extension.txt 2>&1
 node check-flags.mjs > check-flags.txt 2>&1
 wc -l $ROOT/public/app.js > app-js-lines.txt
+node check-ondevice.mjs > check-ondevice.txt 2>&1
+# Agent runs need the extension's model server (see test/agent.mjs); summaries are recomputed from the saved reports.
+python3 agent-summary.py agent-report.json > agent-summary.txt
+python3 agent-summary.py agent-deny-report.json > agent-deny-summary.txt

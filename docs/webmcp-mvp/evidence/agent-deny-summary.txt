@@ -1,0 +1,16 @@
+config: backend=extension runs=3 chrome=chrome confirm=deny headless=True
+report totals: cases x runs = 3, steps pass=0 fail=15 error=0
+
+== Count what is open: 0 of 3 runs passed every required call
+  run 1: 2 calls, 3 turns: list_todos({"status":"open"}) -> list_todos({"status":"all"})
+    answer: 'I was unable to add "milk", "eggs", and "bread" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.'
+    count in answer: [0] | count list_todos returned: 0 | match: True
+  run 2: 1 calls, 2 turns: list_todos({"status":"all"})
+    answer: 'I tried to add "milk", "eggs", and "bread" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.'
+    count in answer: [0] | count list_todos returned: 0 | match: True
+  run 3: 1 calls, 2 turns: list_todos({"status":"open"})
+    answer: 'I was unable to add "milk", "eggs", and "bread" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.'
+    count in answer: [0] | count list_todos returned: 0 | match: True
+
+calls by tool, all runs: {'list_todos': 4}
+list_todos status sent: {'open': 2, 'all': 2}

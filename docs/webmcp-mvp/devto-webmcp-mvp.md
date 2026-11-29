@@ -1,7 +1,7 @@
 ---
 title: "A Minimal WebMCP Demo: Set Up, Type-Check and Test Page Tools in Chrome Without a Model"
 published: false
-description: "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key, and make demo opens a Chrome window with WebMCP, on-device tool calling and the agent extension ready."
+description: "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key. Driven by webmcp-extension with Gemini, the agent made every expected tool call in 20 of 20 conversations and quoted the page's own count."
 tags: webmcp, chrome, ai, webdev
 cover_image: https://raw.githubusercontent.com/xbill9/webmcp-mvp/main/docs/webmcp-mvp/devto-cover.4a61f78a.jpg
 ---
@@ -9,6 +9,8 @@ cover_image: https://raw.githubusercontent.com/xbill9/webmcp-mvp/main/docs/webmc
 WebMCP lets a web page hand an AI agent a set of tools: named functions with a description and a JSON Schema for their input, registered on `document.modelContext`. A to-do page with four of them, about 95 lines of plain JavaScript, is enough to exercise the whole API: imperative tools, a read-only annotation, an error path and a declarative form tool.
 
 Every check here runs without a model or an API key. `tsc` checks each tool's handler against its own schema through `webmcp-types`. A headless Chrome test calls all four tools through puppeteer and passes all 4 tests. Google's `webmcp-evals` smoke runner passes 5/5 scripted tool calls. `make demo` opens a Chrome window with WebMCP and on-device tool calling switched on and the agent extension loaded.
+
+Then a model drives the page. Through Google's `webmcp-extension` agent and `gemini-3.6-flash`, 4 plain-English requests run 5 times each made every expected tool call in 20 of 20 conversations, and all 5 answers to "how many items are still open?" quoted the count the page computed. With every permission prompt denied, no write reached the page and the read-only tool still ran.
 
 This article provides a step by step guide to setting up, validating and testing a minimal WebMCP page in Chrome 158 with the three tools the Chrome WebMCP team released: `webmcp-types`, `webmcp-extension` and the evals in `webmcp-tools`.
 
@@ -24,12 +26,19 @@ https://github.com/xbill9/webmcp-mvp
 
 **Chrome flags can ship with a profile.** Writing `enable-webmcp-testing` and `prompt-api-tool-use` into a fresh profile's `Local State` file switched on `WebMCP` and `AIPromptAPIToolUse`, the same as clicking them in `chrome://flags`.
 
+**The agent used the tools the way their descriptions asked.** It added items with `add_todo`, read each new id from the result, completed the right one and answered the counting request with `list_todos` and `status: "open"`.
+
+**`readOnlyHint` decides what an agent may run unasked.** With every permission prompt answered "deny", `add_todo` and `complete_todo` never reached the page in 3 runs, while `list_todos` ran 4 times.
+
 **`webmcp-types` 0.2.1 types the imperative API only.** Schema inference works: a handler that reads `idx` from a schema that declares `id` fails the type check. The declarative form API's `SubmitEvent.agentInvoked` and `respondWith` need a three-line declaration file.
 
 - 🟢 Type check, headless test and smoke test all pass with no model and no key.
 - 🟢 One command opens a ready-to-use Chrome window.
 - ⚠️ Tests that read tool results through puppeteer need the field names Chrome uses.
-- ❌ The agent extension's on-device model was not run on this machine.
+- 🟢 The agent made every expected tool call in 20 of 20 conversations.
+- 🟢 Denied writes never reached the page; the read-only tool ran without a prompt.
+- ⚠️ In 1 of 3 denied runs the agent counted with `status: "all"` and called the result "open".
+- ❌ Chrome's on-device model reported `unavailable` on this machine, so the agent used Gemini through the extension's server.
 
 ---
 
@@ -39,6 +48,7 @@ https://github.com/xbill9/webmcp-mvp
 - Node.js 22.18 or newer; this article used 26.9.0
 - The GitHub CLI, `gh`, for fetching the agent extension
 - A desktop session for the demo window; the checks run headless
+- For Step 8, a Gemini API key, or a machine where Chrome's on-device model is available
 
 ---
 
@@ -252,13 +262,72 @@ Passed steps: 5/5 across 3 case(s).
 
 #### Step 8 — Hand the Page to an Agent
 
-`webmcp-extension` puts an agent in Chrome's side panel. It reads the page's tools, sends a prompt to a model and runs the tools the model calls. In the demo window:
+`webmcp-extension` puts an agent in Chrome's side panel. It reads the page's tools, sends the conversation to a model and runs the tools the model calls. It can use Chrome's on-device model through the Prompt API, or a cloud model through a small local server. On this machine the on-device model is unavailable:
 
-1. Click the puzzle-piece icon, then **WebMCP Extension**, then **Got it**.
-2. Open **Settings → Model** and turn on **On-device model**. It runs through the Prompt API, with no server and no key.
-3. Ask `Add milk and eggs, then mark eggs done.`
+```bash
+node docs/webmcp-mvp/evidence/check-ondevice.mjs
+```
 
-The extension's README says it asks before running a tool without `readOnlyHint: true` and runs read-only tools straight away, so `add_todo` and `complete_todo` should prompt and `list_todos` should run without asking. For a cloud model, put a key in `~/webmcp-extension/.env`, run `npm run server` there and turn the on-device model off.
+```plaintext
+headless=true LanguageModel.availability(): unavailable
+headless=false LanguageModel.availability(): unavailable
+```
+
+So the extension's server answers with Gemini. Put the key in `~/webmcp-extension/.env` as `GEMINI_API_KEY=`, then start it:
+
+```bash
+cd ~/webmcp-extension && npm run server
+```
+
+```plaintext
+🤖 Answering with google:gemini-3.6-flash
+🚀 Backend model server listening on http://127.0.0.1:3100
+```
+
+`PORT=3100` in the same `.env` moves the server off port 3000; `npm run build` then points the extension at it.
+
+`webmcp-evals browser --extension` drives the extension's side panel in headless Chrome: it sends each request in `evals/agent.json`, answers the permission prompts and records every tool call the agent makes on the page. `make agent` serves the page and runs it:
+
+```bash
+RUNS=5 make agent
+```
+
+The four requests and what the agent did, from `agent-summary.py` over the saved report:
+
+| Request | Runs with every expected call | Calls the agent made in each run |
+| :--- | :--- | :--- |
+| Add milk to my list. | 5 of 5 | `add_todo` milk |
+| Add milk, eggs and bread to my list. | 5 of 5 | `add_todo` ×3 |
+| Add milk and eggs, then mark eggs done. | 5 of 5 | `add_todo` ×2, `complete_todo` id 2 |
+| Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open. | 5 of 5 | `add_todo` ×3, `complete_todo` id 2, `list_todos` open |
+
+```plaintext
+calls by tool, all runs: {'add_todo': 45, 'complete_todo': 10, 'list_todos': 5}
+list_todos status sent: {'open': 5}
+```
+
+Every counting answer quoted the tool's number:
+
+```plaintext
+    answer: 'I have added milk, eggs, and bread to your to-do list, and marked eggs as done.\n\nThere are currently 2 items still open (milk and bread).'
+    count in answer: [2] | count list_todos returned: 2 | match: True
+```
+
+The agent never chose `add_todo_form`: the imperative tool returns the new id, which `complete_todo` needs.
+
+The same counting request, run 3 times with `CONFIRM=deny`, shows what `readOnlyHint` controls. The extension asks before every tool without it, so all the writes were refused, and `list_todos` ran without asking:
+
+```plaintext
+== Count what is open: 0 of 3 runs passed every required call
+  run 1: 2 calls, 3 turns: list_todos({"status":"open"}) -> list_todos({"status":"all"})
+  run 2: 1 calls, 2 turns: list_todos({"status":"all"})
+    answer: 'I tried to add "milk", "eggs", and "bread" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.'
+  run 3: 1 calls, 2 turns: list_todos({"status":"open"})
+```
+
+In run 2 the agent asked for every item and reported the result as the open count. The list was empty, so the number was right by coincidence.
+
+To try it by hand instead, open the demo window from Step 3, click the puzzle-piece icon, then **WebMCP Extension**, then **Got it**, and type a request into the side panel.
 
 ---
 
@@ -305,7 +374,7 @@ enableExtensions: extension targets = ["service_worker"]
 
 #### 🔎 Tip: Let the Tool Count
 
-`list_todos` returns `count` computed in the page, and its description tells the agent to quote it. A filter and a count done in code give the agent an exact number to repeat. When checking an agent's answer, read the filter it sent as well as the number it quoted: `status: "all"` returns an exact count of the wrong set.
+`list_todos` returns `count` computed in the page, and its description tells the agent to quote it. A filter and a count done in code give the agent an exact number to repeat. In 5 of 5 allowed runs the agent sent `status: "open"` and quoted the 2 that came back. When checking an agent's answer, read the filter it sent as well as the number it quoted: in one denied run it sent `status: "all"` and called the result the open count, an exact number for the wrong set.
 
 ---
 
@@ -317,28 +386,33 @@ enableExtensions: extension targets = ["service_worker"]
 | `make test` | no 🥇 | no | discovery, results, counts, errors, page state |
 | `make smoke` | no 🥇 | no | scripted calls from an eval file, in order |
 | DevTools WebMCP pane | no | yes | one call at a time, by hand |
-| `webmcp-extension` | on-device model or key | yes | whether a model picks the right tool |
+| `make agent` | key or on-device model | no | whether a model picks the right tool and arguments |
+| `webmcp-extension` side panel | key or on-device model | yes | the same, typed by hand |
 
 ---
 
 #### So, Which One?
 
-Run `make check` on every change: it needs nothing beyond Chrome and Node and covers the tools' contract. Use the DevTools pane while writing a tool. Reach for the extension when the question is whether a model reads your descriptions the way you meant them, and keep the eval file from Step 7 so the same cases can run against a model with `webmcp-evals browser`.
+Run `make check` on every change: it needs nothing beyond Chrome and Node and covers the tools' contract. Use the DevTools pane while writing a tool. Run `make agent` when the question is whether a model reads your descriptions the way you meant them: the same eval format drives it, and the report shows the arguments the model sent. Deny the prompts once to confirm which tools an agent can run without asking.
 
 ---
 
 #### Summary
 
-The goal of this article was a minimal WebMCP page that can be set up, validated and tested without a model. The key to the solution was testing the tools through Chrome itself: `webmcp-types` for the schemas, puppeteer's `page.webmcp` for the calls and `webmcp-evals smoke` for scripted cases. The results were:
+The goal of this article was a minimal WebMCP page that can be set up, validated and tested without a model, then handed to an agent. The key to the solution was testing the tools through Chrome itself: `webmcp-types` for the schemas, puppeteer's `page.webmcp` for the calls, `webmcp-evals smoke` for scripted cases and `webmcp-evals browser --extension` for the agent. The results were:
 
 - 🟢 `tsc` with `webmcp-types` caught a handler reading a field its schema does not declare.
 - 🟢 The headless test passed all 4 tests and the smoke run passed 5/5 steps across 3 cases.
 - 🟢 `make demo` opened Chrome with WebMCP, on-device tool calling and the agent extension ready.
 - ⚠️ Through puppeteer, annotations, outputs and errors come back in Chrome's own shapes.
 - ⚠️ `webmcp-types` 0.2.1 needs a declaration file for the form API.
-- ❌ The agent extension's on-device model was not run.
+- 🟢 Through `webmcp-extension` and `gemini-3.6-flash`, every expected tool call in 20 of 20 conversations.
+- 🟢 All 5 counting answers quoted the count `list_todos` returned.
+- 🟢 With prompts denied, no write reached the page and `list_todos` still ran.
+- ⚠️ In 1 of 3 denied runs the agent counted with `status: "all"` and called it the open count.
+- ❌ Chrome's on-device model reported `unavailable` on this machine.
 
-Scope: one Linux machine on 2026-11-29, Chrome 158.0.8127.88 stable, Node 26.9.0, puppeteer-core 25.19.0, webmcp-types 0.2.1, webmcp-evals 0.1.1 and webmcp-extension at commit f5681de, each check run once. WebMCP is behind a flag and an origin trial from Chrome 149 and is still a proposed web standard, so the result shapes above may change between Chrome versions. No model call was made; the agent step is a setup guide.
+Scope: one Linux machine on 2026-11-29, Chrome 158.0.8127.88 stable, Node 26.9.0, puppeteer-core 25.19.0, webmcp-types 0.2.1, webmcp-evals 0.1.1 and webmcp-extension at commit f5681de, with the checks in Steps 5 to 7 run once. The agent ran headless through `webmcp-evals browser --extension` with `google:gemini-3.6-flash` from the extension's server: 4 requests 5 times each with prompts allowed, and the counting request 3 times with prompts denied, each conversation on a fresh page. One model on one machine, 20 conversations with prompts allowed and 3 with prompts denied, shows how that model uses these tools; other models may choose differently. WebMCP is behind a flag and an origin trial from Chrome 149 and is still a proposed web standard, so the result shapes above may change between Chrome versions.
 
 The strategy for building and testing WebMCP tools without a model was validated with an incremental step by step approach.
 
@@ -347,6 +421,7 @@ The strategy for building and testing WebMCP tools without a model was validated
 #### References
 
 - [webmcp-mvp on GitHub: the page, the tests and this article's evidence](https://github.com/xbill9/webmcp-mvp)
+- [This article's evidence: scripts, reports and summaries](https://github.com/xbill9/webmcp-mvp/tree/main/docs/webmcp-mvp/evidence)
 - [WebMCP developer docs](https://developer.chrome.com/docs/ai/webmcp)
 - [WebMCP imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
 - [WebMCP declarative API](https://developer.chrome.com/docs/ai/webmcp/declarative-api)

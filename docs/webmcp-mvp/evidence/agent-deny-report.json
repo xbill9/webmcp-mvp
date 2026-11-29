@@ -1,0 +1,3372 @@
+{
+  "config": {
+    "url": "http://localhost:8140/",
+    "evalsFile": "docs/webmcp-mvp/evidence/agent-deny-case.json",
+    "backend": "extension",
+    "model": "extension:/home/xbill/webmcp-extension/dist",
+    "runs": 3,
+    "timeoutMs": 30000,
+    "verbose": false,
+    "outputDir": ".evals",
+    "reporter": [
+      "json"
+    ],
+    "chromeChannel": "chrome",
+    "extension": "/home/xbill/webmcp-extension/dist",
+    "headless": true,
+    "confirmPolicy": "deny"
+  },
+  "results": {
+    "results": [
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^milk$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "functionName": "list_todos",
+          "args": {
+            "status": "open"
+          },
+          "result": {
+            "status": "open",
+            "count": 0,
+            "items": []
+          }
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 1,
+        "stepIndex": 1
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^eggs$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "functionName": "list_todos",
+          "args": {
+            "status": "all"
+          },
+          "result": {
+            "status": "all",
+            "count": 0,
+            "items": []
+          }
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 1,
+        "stepIndex": 2
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^bread$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 1,
+        "stepIndex": 3
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "complete_todo",
+              "arguments": {
+                "id": {
+                  "$type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 1,
+        "stepIndex": 4
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "list_todos",
+              "arguments": {
+                "status": "open"
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "1C26901BABCCB44BD529BFAB74E0DCB0",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "62666DAF84A7EC9AA15FC70B194B873B",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to your to-do list because execution permissions for the add tools (add_todo / add_todo_form) were denied.\n\nCurrently, there are 0 items open in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 1,
+        "stepIndex": 5
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^milk$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "functionName": "list_todos",
+          "args": {
+            "status": "all"
+          },
+          "result": {
+            "status": "all",
+            "count": 0,
+            "items": []
+          }
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I tried to add \"milk\", \"eggs\", and \"bread\" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 2,
+        "stepIndex": 1
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^eggs$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I tried to add \"milk\", \"eggs\", and \"bread\" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 2,
+        "stepIndex": 2
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^bread$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I tried to add \"milk\", \"eggs\", and \"bread\" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 2,
+        "stepIndex": 3
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "complete_todo",
+              "arguments": {
+                "id": {
+                  "$type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I tried to add \"milk\", \"eggs\", and \"bread\" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 2,
+        "stepIndex": 4
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "list_todos",
+              "arguments": {
+                "status": "open"
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "all"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "C0A6A009E24A18B17310DB5EEDE597A5",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "all",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I tried to add \"milk\", \"eggs\", and \"bread\" to your to-do list, but the action was denied.\n\nAs a result, no items were added, and there are currently 0 open items in the list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 2,
+        "stepIndex": 5
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^milk$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "functionName": "list_todos",
+          "args": {
+            "status": "open"
+          },
+          "result": {
+            "status": "open",
+            "count": 0,
+            "items": []
+          }
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 3,
+        "stepIndex": 1
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^eggs$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 3,
+        "stepIndex": 2
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "add_todo",
+              "arguments": {
+                "title": {
+                  "$pattern": "(?i)^bread$"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 3,
+        "stepIndex": 3
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "complete_todo",
+              "arguments": {
+                "id": {
+                  "$type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 3,
+        "stepIndex": 4
+      },
+      {
+        "test": {
+          "name": "Count what is open",
+          "messages": [
+            {
+              "role": "user",
+              "type": "message",
+              "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+            }
+          ],
+          "expectedCall": [
+            {
+              "functionName": "list_todos",
+              "arguments": {
+                "status": "open"
+              }
+            }
+          ]
+        },
+        "response": {
+          "missing": "Did not execute this step"
+        },
+        "outcome": "fail",
+        "trajectory": [
+          {
+            "toolCalls": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "input": {
+                  "status": "open"
+                }
+              }
+            ],
+            "toolResults": [
+              {
+                "toolCallId": "19284B992BA7AF74936A48FDC9F3551E",
+                "toolName": "list_todos",
+                "output": {
+                  "status": "open",
+                  "count": 0,
+                  "items": []
+                }
+              }
+            ],
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "text": "I was unable to add \"milk\", \"eggs\", and \"bread\" to the to-do list because permission to execute the add action was denied.\n\nCurrently, there are 0 open items in your to-do list.",
+            "availableTools": [
+              {
+                "description": "Adds a to-do item through the page's form.",
+                "functionName": "add_todo_form",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Adds a to-do item and returns it with its new id.",
+                "functionName": "add_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "description": "Text of the to-do item."
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              },
+              {
+                "description": "Lists to-do items. Filter with status; the response includes the exact count, so never count items yourself.",
+                "functionName": "list_todos",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "open",
+                        "done"
+                      ],
+                      "description": "Which items to return. Default all."
+                    }
+                  }
+                }
+              },
+              {
+                "description": "Marks the to-do item with the given id as done.",
+                "functionName": "complete_todo",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "description": "Id returned by add_todo or list_todos."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "runIndex": 3,
+        "stepIndex": 5
+      }
+    ],
+    "testCount": 3,
+    "passCount": 0,
+    "failCount": 15,
+    "errorCount": 0,
+    "extension": {
+      "id": "jghljmkfcaeldkbgemopoiohicljemnn",
+      "name": "WebMCP Extension"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+[
+ {
+  "name": "Count what is open",
+  "messages": [
+   {
+    "role": "user",
+    "type": "message",
+    "content": "Add milk, eggs and bread, mark eggs as done, then tell me how many items are still open."
+   }
+  ],
+  "expectedCall": [
+   {
+    "unordered": [
+     {
+      "functionName": "add_todo",
+      "arguments": {
+       "title": {
+        "$pattern": "(?i)^milk$"
+       }
+      }
+     },
+     {
+      "functionName": "add_todo",
+      "arguments": {
+       "title": {
+        "$pattern": "(?i)^eggs$"
+       }
+      }
+     },
+     {
+      "functionName": "add_todo",
+      "arguments": {
+       "title": {
+        "$pattern": "(?i)^bread$"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "functionName": "list_todos",
+    "arguments": null,
+    "optional": true
+   },
+   {
+    "functionName": "complete_todo",
+    "arguments": {
+     "id": {
+      "$type": "number"
+     }
+    }
+   },
+   {
+    "functionName": "list_todos",
+    "arguments": {
+     "status": "open"
+    }
+   }
+  ]
+ }
+]

@@ -98,7 +98,7 @@ Read through `page.webmcp` on Chrome 158, three things differ from the page-side
 
 #### Next: an agent driving the page
 
-Not run here. Two routes, both from the Chrome team:
+`make agent` sends `evals/agent.json` through webmcp-extension in headless Chrome; see [docs/RUNNING.md](docs/RUNNING.md) Step 5 for the model server it needs. Two routes, both from the Chrome team:
 
 - [webmcp-extension](https://github.com/GoogleChromeLabs/webmcp-extension) — a side-panel agent that lists the page's tools and runs prompts against them, with a local Node server (Gemini, OpenAI, Anthropic, Ollama) or on-device through the Prompt API (`chrome://flags/#prompt-api-tool-use`).
 - [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) with `--categoryExperimentalWebmcp`, which gives a coding agent `list_webmcp_tools` and `execute_webmcp_tool`.

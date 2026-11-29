@@ -89,7 +89,7 @@ Try them in this order:
 
 The agent asks before `add_todo` and `complete_todo` because they change the page. It runs `list_todos` straight away because that tool is marked read-only.
 
-⚠️ This step has not been run on this machine yet. It depends on Chrome's on-device model being available here. If the model will not start, use Step 5.
+⚠️ On the machine this was written on, Chrome's on-device model reported `unavailable`. If yours does too, use Step 5.
 
 ---
 
@@ -103,6 +103,16 @@ The agent asks before `add_todo` and `complete_todo` because they change the pag
    ```
    It listens on http://localhost:3000 and prints a link to a log page that shows every model request.
 3. In the side panel, **Settings → Model**, turn **On-device model** off.
+
+If port 3000 is taken, add `PORT=3100` to the same `.env` and run `npm run build` again so the extension points at it.
+
+To run the agent without a window, with the server from step 2 running:
+
+```
+RUNS=5 make agent
+```
+
+It sends each request in `evals/agent.json` through the extension in headless Chrome, answers the permission prompts, and checks which tools the agent called with which arguments. `CONFIRM=deny make agent` answers every prompt with deny instead.
 
 ---
 
@@ -164,6 +174,7 @@ To use WebMCP in your normal browser instead of the demo window:
 | `make typecheck` | check tool code against its declared inputs |
 | `make test` | headless test of every tool |
 | `make smoke` | `webmcp-evals` run of `evals/smoke.json` |
+| `make agent` | send `evals/agent.json` through the agent extension (needs its model server) |
 | `make check` | lint, typecheck, test and smoke together |
 | `make clean` | remove `node_modules` and `webmcp-evals` reports |
 

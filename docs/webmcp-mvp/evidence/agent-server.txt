@@ -1,0 +1,12 @@
+
+> webmcp-extension@1.0.0 server
+> node server/server.ts
+
+🤖 Answering with google:gemini-3.6-flash
+🚀 Backend model server listening on http://127.0.0.1:3100
+📊 Log dashboard: http://127.0.0.1:3100/logs?token=<redacted>
+   (the token is exchanged for a session cookie and stripped from the URL)
+
+📥 [POST] /api/chat (origin: chrome-extension://jghljmkfcaeldkbgemopoiohicljemnn)
+  Tools provided (4): _0_add_todo, _0_add_todo_form, _0_complete_todo, _0_list_todos
+  Answering a turn of 1 message(s) with "google:gemini-3.6-flash"
