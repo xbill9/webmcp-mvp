@@ -4,4 +4,4 @@ Minimal WebMCP demo: `public/` is the page and its tools, `test/` the headless t
 
 ## Commands
 
-`make install`, `make serve` (port 8137; 8080 is taken on this machine), `make typecheck`, `make test`, `make smoke`, `make check` (all three gates).
+`make install`, `make serve` (port 8137; 8080 is taken on this machine), `make lint`, `make typecheck`, `make test`, `make smoke`, `make check` (all four gates).

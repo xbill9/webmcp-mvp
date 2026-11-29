@@ -6,11 +6,13 @@
   "description": "Minimal WebMCP demo: one page, three tools, typed, tested headless",
   "scripts": {
     "serve": "node test/server.mjs",
+    "lint": "oxlint --deny-warnings public test",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test test/",
     "smoke": "make smoke"
   },
   "devDependencies": {
+    "oxlint": "^1.95.0",
     "puppeteer-core": "^25.16.0",
     "typescript": "^5.9.0",
     "webmcp-evals": "^0.1.1",

@@ -64,7 +64,7 @@ public/app.js(87,23): error TS2339: Property 'idx' does not exist on type '{ id:
 Passed steps: 5/5 across 3 case(s).
 ```
 
-`make check` runs Steps 4–6.
+`make check` runs `make lint` (oxlint, warnings fail) and Steps 4–6.
 
 ---
 
