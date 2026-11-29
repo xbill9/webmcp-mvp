@@ -44,10 +44,9 @@ typecheck:
 test:
 	node --test test/
 
-# webmcp-evals needs a live URL, so start the server, run, and stop it on any exit.
+# webmcp-evals needs a live URL; test/smoke.mjs serves the page on a free port for it.
 smoke:
-	PORT=$(PORT) node test/server.mjs & pid=$$!; trap "kill $$pid" EXIT; sleep 1; \
-	npx webmcp-evals smoke -u http://localhost:$(PORT)/ -e evals/smoke.json --chrome-channel chrome
+	node test/smoke.mjs
 
 check: lint typecheck test smoke
 

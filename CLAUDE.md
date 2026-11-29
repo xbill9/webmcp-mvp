@@ -6,7 +6,7 @@ Minimal WebMCP demo. `public/app.js` is plain JavaScript checked by `tsc` throug
 
 ## Commands
 
-`make check` runs lint, typecheck, test and smoke; run it before every commit. `make smoke` starts and stops its own server. `make demo` needs a desktop session and `make extension` run once. Default port 8137, override with `PORT=`.
+`make check` runs lint, typecheck, test and smoke; run it before every commit. `make smoke` serves the page on a free port of its own (test/smoke.mjs), so it runs while `make demo` holds 8137. `make demo` needs a desktop session and `make extension` run once. Default port 8137, override with `PORT=`.
 
 ## Gotchas
 
