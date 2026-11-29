@@ -17,6 +17,18 @@ All code is in `public/app.js` (about 100 lines) and `public/index.html`.
 
 ---
 
+#### Quick start
+
+```
+make install
+make extension   # once: clones and builds the agent extension into ~/webmcp-extension
+make demo
+```
+
+`make demo` opens a separate Chrome window, with its own profile in `~/.cache/webmcp-demo`. In that window WebMCP and on-device tool calling are already switched on, the agent extension is loaded, and the page is open. Press F12 → **Application** → **WebMCP** to run the tools by hand, or click the extension icon to let the agent run them. Close the window to stop.
+
+---
+
 #### Step 1 — Turn WebMCP on in Chrome
 
 For your own browser: open `chrome://flags/#enable-webmcp-testing`, set **Enabled**, relaunch.
