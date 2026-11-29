@@ -39,3 +39,11 @@ for k, es in runs.items():
                 status_sent[a.get("status", "<none>")] += 1
 print("\ncalls by tool, all runs:", dict(tool_use))
 print("list_todos status sent:", dict(status_sent))
+passed_all = sum(all(x["outcome"] == "pass" for x in es) for es in runs.values())
+print(f"all cases: {passed_all} of {len(runs)} runs passed every required call")
+def statuses(es):
+    return [(c.get("input") or c.get("args") or c.get("arguments") or {}).get("status")
+            for step in es[-1]["trajectory"] for c in (step.get("toolCalls") or [])
+            if (c.get("toolName") or c.get("functionName") or c.get("name")) == "list_todos"]
+only_all = sum(1 for es in runs.values() if statuses(es) and set(statuses(es)) == {"all"})
+print(f"runs whose only list_todos filter was status all: {only_all} of {len(runs)}")

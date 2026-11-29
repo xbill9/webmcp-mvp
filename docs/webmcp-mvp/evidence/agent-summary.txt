@@ -41,3 +41,5 @@ report totals: cases x runs = 20, steps pass=60 fail=0 error=0
 
 calls by tool, all runs: {'add_todo': 45, 'complete_todo': 10, 'list_todos': 5}
 list_todos status sent: {'open': 5}
+all cases: 20 of 20 runs passed every required call
+runs whose only list_todos filter was status all: 0 of 20
