@@ -19,6 +19,8 @@ All code is in `public/app.js` (about 100 lines) and `public/index.html`.
 
 #### Quick start
 
+Full walkthrough: [docs/RUNNING.md](docs/RUNNING.md).
+
 ```
 make install
 make extension   # once: clones and builds the agent extension into ~/webmcp-extension
