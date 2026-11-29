@@ -1,5 +1,5 @@
 ---
-title: "A Minimal WebMCP Demo: Set Up, Type-Check and Test Page Tools in Chrome Without a Model"
+title: "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent"
 published: false
 description: "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key. Driven by webmcp-extension with Gemini, the agent made every expected tool call in 20 of 20 conversations and quoted the page's own count."
 tags: webmcp, chrome, ai, webdev
