@@ -1,0 +1,2 @@
+--load-extension: extension targets = []
+enableExtensions: extension targets = ["service_worker"]

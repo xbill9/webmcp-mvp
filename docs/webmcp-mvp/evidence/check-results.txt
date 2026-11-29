@@ -1,0 +1,4 @@
+tools: add_todo, add_todo_form, complete_todo, list_todos
+list_todos annotations: {"readOnly":true,"untrustedContent":false,"consequential":false,"debugging":false}
+add_todo status: Completed | typeof output: object | output: {"id":1,"title":"milk","done":false}
+complete_todo(999) status: Error | errorText: "" | exception.description: "Error: No to-do with id 999"

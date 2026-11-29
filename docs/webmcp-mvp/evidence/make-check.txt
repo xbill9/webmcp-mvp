@@ -1,0 +1,36 @@
+npx oxlint --deny-warnings public test
+lint OK
+npx tsc -p tsconfig.json
+node --test test/
+✔ page registers the three imperative tools and the form tool (301.283997ms)
+✔ list_todos is annotated read-only (0.381584ms)
+✔ add, complete and filter round-trip with exact counts (22.129657ms)
+✔ complete_todo reports an error for an unknown id (1.261671ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 618.089012
+node test/smoke.mjs
+
+Smoke Test Summary for http://localhost:40061/
+
+┌───────────────────┬──────┬────────┬───────────────┬───────┐
+│ Case              │ Step │ Status │ Tool          │ Error │
+├───────────────────┼──────┼────────┼───────────────┼───────┤
+│ Add then list     │ 1    │ PASS   │ add_todo      │ -     │
+├───────────────────┼──────┼────────┼───────────────┼───────┤
+│ Add then list     │ 2    │ PASS   │ list_todos    │ -     │
+├───────────────────┼──────┼────────┼───────────────┼───────┤
+│ Add then complete │ 1    │ PASS   │ add_todo      │ -     │
+├───────────────────┼──────┼────────┼───────────────┼───────┤
+│ Add then complete │ 2    │ PASS   │ complete_todo │ -     │
+├───────────────────┼──────┼────────┼───────────────┼───────┤
+│ Use the form      │ 1    │ PASS   │ add_todo_form │ -     │
+└───────────────────┴──────┴────────┴───────────────┴───────┘
+
+Passed steps: 5/5 across 3 case(s).
+

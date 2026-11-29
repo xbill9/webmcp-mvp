@@ -1,0 +1,2 @@
+flag switches: --flag-switches-begin --enable-features=PdfOopif,AIApiFoundationalModel:model_version/v4,AIPromptAPIToolUse,OnDeviceModelConversationBackend --enable-features=PdfOopif,AIApiFoundationalModel:model_version/v4,AIPromptAPIToolUse,OnDeviceModelConversationBackend,WebMCP --flag-switches-end
+typeof document.modelContext: object

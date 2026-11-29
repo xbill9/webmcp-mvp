@@ -1,0 +1,57 @@
+# fetched 2026-11-29T23:22:12Z
+
+## https://developer.chrome.com/docs/ai/webmcp/imperative-api.md.txt
+14:| [GitHub](https://github.com/webmachinelearning/webmcp) | [![Origin trial](https://developer.chrome.com/static/images/experiment.svg) Origin trial](https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241) |   | [View](https://chromestatus.com/feature/5117755740913664) | [Intent to Experiment](https://groups.google.com/a/chromium.org/g/blink-dev/c/gmYffo5WOE8/m/OJxuQRP3AAAJ) |
+81:From Chrome 159, you can define an `outputSchema` property when registering a
+123:- **`readOnlyHint`** (boolean, defaults to `false`): When `true`, indicates that the tool only reads information and does not modify the state of the application or system (for example, searching a product catalog or retrieving order status). This helps agents determine whether the tool can be safely called without side effects.
+126:- **`debugging`** (boolean, defaults to `false`, available from Chrome 156): When `true`, indicates that the tool is designed specifically for inspection and developer tooling (for example, testing frameworks or Chrome DevTools AI assistance) rather than end-user interactions. This allows general-purpose and end-user agents to filter out developer-focused tools.
+141:    readOnlyHint: false,
+172:    readOnlyHint: false,
+183:As of Chrome 153, you can unregister a tool without cancelling and breaking in-flight
+217:From Chrome 160, if your page registers or updates tools asynchronously, call
+251:Use `document.modelContext.getTools()` to retrieve available tools. This
+260://   annotations: { consequentialHint: false, debugging: false, readOnlyHint: false, untrustedContentHint: true }, // Optional hints
+324:> **Note:** JSON stringified input arguments are deprecated from Chrome 155.
+329:notified when the list of available tools has changed.
+
+## https://developer.chrome.com/docs/ai/webmcp/declarative-api.md.txt
+12:| [GitHub](https://github.com/webmachinelearning/webmcp) | [![Origin trial](https://developer.chrome.com/static/images/experiment.svg) Origin trial](https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241) |   | [View](https://chromestatus.com/feature/5117755740913664) | [Intent to Experiment](https://groups.google.com/a/chromium.org/g/blink-dev/c/gmYffo5WOE8/m/OJxuQRP3AAAJ) |
+26:- `toolname`: Clearly name the tool, based on its purpose.
+32:<form toolname="createSupportRequest" tooldescription="Submits a request for customer support.">
+36:When an agent calls `toolname`, the browser brings the form into focus and
+39:If you remove either the `toolname` or `tooldescription` HTML attribute, the tool is unregistered.
+50:<form toolname="supportRequestTool"
+129:The `SubmitEvent` interface introduces the `agentInvoked` boolean attribute. This attribute is set to true whenever a form is triggered by an AI agent, to adapt your web app's behavior specifically for agent-based interactions.
+131:Additionally, the `SubmitEvent` includes the `respondWith(Promise<any>)` method,
+138:<form toolautosubmit toolname="search_tool"
+146:      if (e.agentInvoked) { e.respondWith(myFormValidationErrorPromise) };
+149:    if (e.agentInvoked) { e.respondWith(Promise.resolve("Search is done!")); }
+158:provide a `toolName` attribute for identification.
+161:document.modelContext.addEventListener('toolactivated', ({ toolName }) => {
+162:  console.log(`the tool "${toolName}" execution was activated.`);
+
+## https://developer.chrome.com/docs/devtools/application/webmcp.md.txt
+24:- **Available Tools:** A live list of all WebMCP tools detected on the active tab.
+26:### Available tools
+28:The **Available tools** section displays the tool names and descriptions as they
+35:![](https://developer.chrome.com/static/docs/devtools/application/webmcp/image/available-tools.png) The Available Tools list showing the invocation counter with clickable status icons for filtering.
+61:1. In the **Available Tools** list, click the tool you want to test.
+66:   > **Note:** If you select the tool from the Available tools list, the parameters in the manual test area are empty. Otherwise, if you select an invoked tool, the manual test area opens with the parameters from that session already pre-populated.
+70:3. Click **Run tool**.
+79:- **Agent rejection:** Check the invocation counter in the **Available Tools** list to see if the agent ever considered your tool for a given prompt.
+
+## webmcp-extension README @ f5681de
+19:  - **On-device model**: runs in the browser through the [Prompt API](https://developer.mozilla.org/docs/Web/API/Prompt_API). No server and no API key, and page data stays on your device. It requires `chrome://flags/#prompt-api-tool-use` to be enabled.
+104:- Node.js 22.18 or newer (it runs the TypeScript server and build scripts directly)
+105:- Google Chrome 155+
+136:3. Click **Load unpacked** and pick the `dist/` folder.
+145:`chrome://flags/#prompt-api-tool-use`. The model downloads the first time, with
+223:panel against a local test page. They need Chrome 155 or newer. If none is found
+
+## webmcp-evals README (webmcp-tools @ f3faa83)
+143:does not use an LLM or require an API key, making it suitable for deterministic CI smoke tests.
+
+## https://developer.chrome.com/docs/ai/webmcp.md.txt
+11:proposed web standard to help you build and expose structured tools for AI
+79:from Chrome 149. Learn more about how to
+86:1. Open Chrome and navigate to `chrome://flags/#enable-webmcp-testing`
